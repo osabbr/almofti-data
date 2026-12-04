@@ -21,3 +21,16 @@ Every question/answer line was checked to appear verbatim in the source text. Fo
 - Continuation questions that the print lists under a previous header carry that header's fatwa number (`fatwa_no_source = header_of_same_fatwa`); 24 units with no stated number keep only volume/page.
 
 Every question/answer line was checked to appear verbatim in the source text.
+
+## uthaymeen — فتاوى الشيخ محمد بن صالح العثيمين
+
+Source text: OpenITI `1425AH`, commit `6d71d2af1be5a49f1db3b52cdda15ea11da569de`.
+
+- `majmu-fatawa/`: مجموع فتاوى ورسائل ابن عثيمين (Shamela 12293, 26 volumes, pagination matches print). 5,863 question/answer records with volume, start/end page and Shamela page id. `attributed_reference` carries volume/page, e.g. `مجموع فتاوى ورسائل ابن عثيمين (18/472-473)`.
+- `nur-ala-al-darb/`: فتاوى نور على الدرب (Shamela 2300). 7,446 records. Shamela pages in this book are auto-numbered, so `attributed_reference` is the book title only and the `url` points at the exact Shamela page.
+- Shamela page id = source page ordinal − 1 for both books (checked against shamela.ws at the start, middle and end of each book).
+- `question_text` drops the narrator's lead-in («سئل فضيلة الشيخ ...:»); the full lead-in is kept in `fatawa-full.jsonl`. Exact duplicate question+answer pairs inside a book were dropped (4 and 16).
+- Essays, letters and treatises printed inside the Majmu volumes are not imported: an answer ends at the next question, section heading, «بسم الله الرحمن الرحيم», «رسالة» heading or «* * *» separator.
+- `parse_uth.py` (parser), `build_rows.py` (rows, de-duplication, manifest), `verify_uth.py` (verbatim check).
+
+Every answer was checked to be one contiguous, verbatim span of the source text; every question line was checked to appear verbatim in the source.
