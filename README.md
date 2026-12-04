@@ -34,3 +34,10 @@ Source text: OpenITI `1425AH`, commit `6d71d2af1be5a49f1db3b52cdda15ea11da569de`
 - `parse_uth.py` (parser), `build_rows.py` (rows, de-duplication, manifest), `verify_uth.py` (verbatim check).
 
 Every answer was checked to be one contiguous, verbatim span of the source text; every question line was checked to appear verbatim in the source.
+
+## fixes/2026-12-05-titles.json
+
+Title fix applied to the database on 2026-12-05 (578 rows). The search pipeline keeps only one fatwa per source domain and title, so repeated titles hid fatwas:
+- 243 Permanent Committee rows whose title was the letter preamble («الحمد لله ... فقد اطلعت اللجنة»): the title now starts at the question itself (after «نصه:», «بشأن», «السؤال عن», or «وبعد:»).
+- 335 Nur ala al-Darb follow-up rows whose question repeats the earlier question: the title now comes from the follow-up line.
+The `rows-*.jsonl` files and manifest checksums above include this fix. `fixes/fix_titles_2026-12-05.py` builds the list.
